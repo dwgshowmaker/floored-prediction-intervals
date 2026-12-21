@@ -1,0 +1,759 @@
+table,row,metric,expected
+S23a,anchors AC,short,17.26
+S23a,anchors AC,short_lo,14.66
+S23a,anchors AC,short_hi,19.63
+S23a,anchors AC,long,-33.53
+S23a,anchors AC,long_lo,-36.44
+S23a,anchors AC,long_hi,-30.69
+S23a,anchors AC,shift,-50.79
+S23a,anchors AC,shift_lo,-54.98
+S23a,anchors AC,shift_hi,-46.42
+S23a,anchors AC,families,147
+S23a,anchors AC,reversal_pct,91.88
+S23a,anchors AC,negative_shift_pct,100.00
+S23a,anchors MP,short,11.08
+S23a,anchors MP,short_lo,8.22
+S23a,anchors MP,short_hi,13.57
+S23a,anchors MP,long,-24.85
+S23a,anchors MP,long_lo,-27.47
+S23a,anchors MP,long_hi,-22.28
+S23a,anchors MP,shift,-35.93
+S23a,anchors MP,shift_lo,-39.65
+S23a,anchors MP,shift_hi,-32.14
+S23a,anchors MP,families,129
+S23a,anchors MP,reversal_pct,80.62
+S23a,anchors MP,negative_shift_pct,100.00
+S23a,average AC,short,16.97
+S23a,average AC,short_lo,14.58
+S23a,average AC,short_hi,19.18
+S23a,average AC,long,-33.68
+S23a,average AC,long_lo,-36.55
+S23a,average AC,long_hi,-30.90
+S23a,average AC,shift,-50.65
+S23a,average AC,shift_lo,-54.57
+S23a,average AC,shift_hi,-46.56
+S23a,average AC,families,148
+S23a,average AC,reversal_pct,92.50
+S23a,average AC,negative_shift_pct,100.00
+S23a,average MP,short,11.56
+S23a,average MP,short_lo,9.01
+S23a,average MP,short_hi,13.80
+S23a,average MP,long,-25.04
+S23a,average MP,long_lo,-27.50
+S23a,average MP,long_hi,-22.58
+S23a,average MP,shift,-36.60
+S23a,average MP,shift_lo,-39.87
+S23a,average MP,shift_hi,-33.20
+S23a,average MP,families,129
+S23a,average MP,reversal_pct,80.62
+S23a,average MP,negative_shift_pct,100.00
+S23a,random AC,short,17.43
+S23a,random AC,short_lo,14.84
+S23a,random AC,short_hi,19.83
+S23a,random AC,long,-33.94
+S23a,random AC,long_lo,-36.94
+S23a,random AC,long_hi,-31.01
+S23a,random AC,shift,-51.37
+S23a,random AC,shift_lo,-55.48
+S23a,random AC,shift_hi,-46.97
+S23a,random AC,families,147
+S23a,random AC,reversal_pct,91.88
+S23a,random AC,negative_shift_pct,100.00
+S23a,random MP,short,11.97
+S23a,random MP,short_lo,9.24
+S23a,random MP,short_hi,14.47
+S23a,random MP,long,-25.18
+S23a,random MP,long_lo,-27.70
+S23a,random MP,long_hi,-22.66
+S23a,random MP,shift,-37.15
+S23a,random MP,shift_lo,-40.50
+S23a,random MP,shift_hi,-33.65
+S23a,random MP,families,121
+S23a,random MP,reversal_pct,75.62
+S23a,random MP,negative_shift_pct,100.00
+S23a,B_anchors AC,short,16.86
+S23a,B_anchors AC,short_lo,14.41
+S23a,B_anchors AC,short_hi,19.10
+S23a,B_anchors AC,long,-32.87
+S23a,B_anchors AC,long_lo,-35.85
+S23a,B_anchors AC,long_hi,-29.95
+S23a,B_anchors AC,shift,-49.73
+S23a,B_anchors AC,shift_lo,-53.80
+S23a,B_anchors AC,shift_hi,-45.54
+S23a,B_anchors AC,families,144
+S23a,B_anchors AC,reversal_pct,90.00
+S23a,B_anchors AC,negative_shift_pct,100.00
+S23a,B_anchors MP,short,12.41
+S23a,B_anchors MP,short_lo,9.72
+S23a,B_anchors MP,short_hi,14.73
+S23a,B_anchors MP,long,-22.69
+S23a,B_anchors MP,long_lo,-25.35
+S23a,B_anchors MP,long_hi,-20.04
+S23a,B_anchors MP,shift,-35.10
+S23a,B_anchors MP,shift_lo,-38.78
+S23a,B_anchors MP,shift_hi,-31.41
+S23a,B_anchors MP,families,136
+S23a,B_anchors MP,reversal_pct,85.00
+S23a,B_anchors MP,negative_shift_pct,99.38
+S23b,R AC,fixed,-45.27
+S23b,R AC,fixed_lo,-48.41
+S23b,R AC,fixed_hi,-42.18
+S23b,R AC,ramp,-50.79
+S23b,R AC,ramp_lo,-54.98
+S23b,R AC,ramp_hi,-46.42
+S23b,R AC,interaction,-5.52
+S23b,R AC,interaction_lo,-8.72
+S23b,R AC,interaction_hi,-2.47
+S23b,R MP,fixed,-28.78
+S23b,R MP,fixed_lo,-31.50
+S23b,R MP,fixed_hi,-25.86
+S23b,R MP,ramp,-35.93
+S23b,R MP,ramp_lo,-39.65
+S23b,R MP,ramp_hi,-32.14
+S23b,R MP,interaction,-7.15
+S23b,R MP,interaction_lo,-8.64
+S23b,R MP,interaction_hi,-5.71
+S23b,B AC,fixed,-44.43
+S23b,B AC,fixed_lo,-46.96
+S23b,B AC,fixed_hi,-41.88
+S23b,B AC,ramp,-49.73
+S23b,B AC,ramp_lo,-53.80
+S23b,B AC,ramp_hi,-45.54
+S23b,B AC,interaction,-5.30
+S23b,B AC,interaction_lo,-8.58
+S23b,B AC,interaction_hi,-2.27
+S23b,B MP,fixed,-28.51
+S23b,B MP,fixed_lo,-31.03
+S23b,B MP,fixed_hi,-25.70
+S23b,B MP,ramp,-35.10
+S23b,B MP,ramp_lo,-38.78
+S23b,B MP,ramp_hi,-31.41
+S23b,B MP,interaction,-6.60
+S23b,B MP,interaction_lo,-8.44
+S23b,B MP,interaction_hi,-4.93
+S23b,average AC,fixed,-44.42
+S23b,average AC,fixed_lo,-47.35
+S23b,average AC,fixed_hi,-41.57
+S23b,average AC,ramp,-50.65
+S23b,average AC,ramp_lo,-54.57
+S23b,average AC,ramp_hi,-46.56
+S23b,average AC,interaction,-6.23
+S23b,average AC,interaction_lo,-9.18
+S23b,average AC,interaction_hi,-3.40
+S23b,average MP,fixed,-29.57
+S23b,average MP,fixed_lo,-31.98
+S23b,average MP,fixed_hi,-26.99
+S23b,average MP,ramp,-36.60
+S23b,average MP,ramp_lo,-39.87
+S23b,average MP,ramp_hi,-33.20
+S23b,average MP,interaction,-7.02
+S23b,average MP,interaction_lo,-8.49
+S23b,average MP,interaction_hi,-5.61
+S23b,random AC,fixed,-44.90
+S23b,random AC,fixed_lo,-48.15
+S23b,random AC,fixed_hi,-41.68
+S23b,random AC,ramp,-51.37
+S23b,random AC,ramp_lo,-55.48
+S23b,random AC,ramp_hi,-46.97
+S23b,random AC,interaction,-6.48
+S23b,random AC,interaction_lo,-9.61
+S23b,random AC,interaction_hi,-3.47
+S23b,random MP,fixed,-30.07
+S23b,random MP,fixed_lo,-32.80
+S23b,random MP,fixed_hi,-27.19
+S23b,random MP,ramp,-37.15
+S23b,random MP,ramp_lo,-40.50
+S23b,random MP,ramp_hi,-33.65
+S23b,random MP,interaction,-7.07
+S23b,random MP,interaction_lo,-8.66
+S23b,random MP,interaction_hi,-5.48
+S24a,AC short N,average,-16.06
+S24a,AC short N,minimum,-16.98
+S24a,AC short N,maximum,-14.79
+S24a,AC short N,sd,0.73
+S24a,AC short N,negative,8
+S24a,AC short N,conditional_lo,-17.59
+S24a,AC short N,conditional_hi,-14.62
+S24a,AC short Psi,average,-30.00
+S24a,AC short Psi,minimum,-31.29
+S24a,AC short Psi,maximum,-29.25
+S24a,AC short Psi,sd,0.61
+S24a,AC short Psi,negative,8
+S24a,AC short Psi,conditional_lo,-31.03
+S24a,AC short Psi,conditional_hi,-29.03
+S24a,AC long N,average,-15.76
+S24a,AC long N,minimum,-17.35
+S24a,AC long N,maximum,-14.71
+S24a,AC long N,sd,1.11
+S24a,AC long N,negative,8
+S24a,AC long N,conditional_lo,-17.14
+S24a,AC long N,conditional_hi,-14.45
+S24a,AC long Psi,average,-28.26
+S24a,AC long Psi,minimum,-30.06
+S24a,AC long Psi,maximum,-27.26
+S24a,AC long Psi,sd,1.01
+S24a,AC long Psi,negative,8
+S24a,AC long Psi,conditional_lo,-29.25
+S24a,AC long Psi,conditional_hi,-27.29
+S24a,AC long-short shift,average,-53.75
+S24a,AC long-short shift,minimum,-66.66
+S24a,AC long-short shift,maximum,-45.00
+S24a,AC long-short shift,sd,7.35
+S24a,AC long-short shift,negative,8
+S24a,AC long-short shift,conditional_lo,-55.86
+S24a,AC long-short shift,conditional_hi,-51.66
+S24a,MP short N,average,-19.50
+S24a,MP short N,minimum,-22.52
+S24a,MP short N,maximum,-17.09
+S24a,MP short N,sd,1.88
+S24a,MP short N,negative,8
+S24a,MP short N,conditional_lo,-21.11
+S24a,MP short N,conditional_hi,-17.95
+S24a,MP short Psi,average,-33.02
+S24a,MP short Psi,minimum,-33.92
+S24a,MP short Psi,maximum,-31.86
+S24a,MP short Psi,sd,0.72
+S24a,MP short Psi,negative,8
+S24a,MP short Psi,conditional_lo,-34.13
+S24a,MP short Psi,conditional_hi,-31.95
+S24a,MP long N,average,-18.60
+S24a,MP long N,minimum,-21.01
+S24a,MP long N,maximum,-17.56
+S24a,MP long N,sd,1.13
+S24a,MP long N,negative,8
+S24a,MP long N,conditional_lo,-20.08
+S24a,MP long N,conditional_hi,-17.19
+S24a,MP long Psi,average,-30.56
+S24a,MP long Psi,minimum,-32.46
+S24a,MP long Psi,maximum,-29.85
+S24a,MP long Psi,sd,0.88
+S24a,MP long Psi,negative,8
+S24a,MP long Psi,conditional_lo,-31.60
+S24a,MP long Psi,conditional_hi,-29.55
+S24a,MP long-short shift,average,-43.43
+S24a,MP long-short shift,minimum,-56.49
+S24a,MP long-short shift,maximum,-35.65
+S24a,MP long-short shift,sd,7.21
+S24a,MP long-short shift,negative,8
+S24a,MP long-short shift,conditional_lo,-45.51
+S24a,MP long-short shift,conditional_hi,-41.44
+S24b,AC short N,init,0.71
+S24b,AC short N,fit,1.85
+S24b,AC short N,family,84.93
+S24b,AC short N,init_fit,1.19
+S24b,AC short N,init_family,1.81
+S24b,AC short N,fit_family,7.61
+S24b,AC short N,init_fit_family,1.90
+S24b,AC short Psi,init,1.20
+S24b,AC short Psi,fit,2.23
+S24b,AC short Psi,family,83.63
+S24b,AC short Psi,init_fit,1.10
+S24b,AC short Psi,init_family,1.64
+S24b,AC short Psi,fit_family,8.42
+S24b,AC short Psi,init_fit_family,1.80
+S24b,AC long N,init,2.16
+S24b,AC long N,fit,2.27
+S24b,AC long N,family,80.57
+S24b,AC long N,init_fit,1.05
+S24b,AC long N,init_family,1.71
+S24b,AC long N,fit_family,9.60
+S24b,AC long N,init_fit_family,2.64
+S24b,AC long Psi,init,3.21
+S24b,AC long Psi,fit,2.04
+S24b,AC long Psi,family,82.13
+S24b,AC long Psi,init_fit,0.80
+S24b,AC long Psi,init_family,1.52
+S24b,AC long Psi,fit_family,8.28
+S24b,AC long Psi,init_fit_family,2.02
+S24b,AC long-short shift,init,22.58
+S24b,AC long-short shift,fit,0.96
+S24b,AC long-short shift,family,52.63
+S24b,AC long-short shift,init_fit,5.13
+S24b,AC long-short shift,init_family,3.93
+S24b,AC long-short shift,fit_family,9.97
+S24b,AC long-short shift,init_fit_family,4.81
+S24b,MP short N,init,4.06
+S24b,MP short N,fit,1.75
+S24b,MP short N,family,82.47
+S24b,MP short N,init_fit,1.32
+S24b,MP short N,init_family,1.71
+S24b,MP short N,fit_family,6.79
+S24b,MP short N,init_fit_family,1.89
+S24b,MP short Psi,init,1.34
+S24b,MP short Psi,fit,2.01
+S24b,MP short Psi,family,86.67
+S24b,MP short Psi,init_fit,0.78
+S24b,MP short Psi,init_family,0.99
+S24b,MP short Psi,fit_family,6.95
+S24b,MP short Psi,init_fit_family,1.24
+S24b,MP long N,init,1.94
+S24b,MP long N,fit,2.19
+S24b,MP long N,family,84.08
+S24b,MP long N,init_fit,1.07
+S24b,MP long N,init_family,1.18
+S24b,MP long N,fit_family,7.64
+S24b,MP long N,init_fit_family,1.90
+S24b,MP long Psi,init,2.25
+S24b,MP long Psi,fit,1.93
+S24b,MP long Psi,family,85.48
+S24b,MP long Psi,init_fit,0.72
+S24b,MP long Psi,init_family,0.93
+S24b,MP long Psi,fit_family,7.34
+S24b,MP long Psi,init_fit_family,1.35
+S24b,MP long-short shift,init,19.94
+S24b,MP long-short shift,fit,0.48
+S24b,MP long-short shift,family,58.03
+S24b,MP long-short shift,init_fit,5.77
+S24b,MP long-short shift,init_family,3.22
+S24b,MP long-short shift,fit_family,8.36
+S24b,MP long-short shift,init_fit_family,4.21
+S25a,first Q1,O,73.95
+S25a,first Q1,W,86.06
+S25a,first Q1,P,74.48
+S25a,first Q1,Wonly,11.59
+S25a,first Q1,Ponly,0.004
+S25a,first Q1,exitO,25.60
+S25a,first Q1,exitToWonly,11.44
+S25a,first Q1,RecW,46.51
+S25a,first Q1,RecP,2.04
+S25a,first Q1,gap,0.330
+S25a,first Q2,O,69.02
+S25a,first Q2,W,82.97
+S25a,first Q2,P,69.58
+S25a,first Q2,Wonly,13.39
+S25a,first Q2,Ponly,0.000
+S25a,first Q2,exitO,30.73
+S25a,first Q2,exitToWonly,13.28
+S25a,first Q2,RecW,45.04
+S25a,first Q2,RecP,1.82
+S25a,first Q2,gap,0.412
+S25a,first Q3,O,64.98
+S25a,first Q3,W,79.97
+S25a,first Q3,P,65.58
+S25a,first Q3,Wonly,14.39
+S25a,first Q3,Ponly,0.004
+S25a,first Q3,exitO,34.63
+S25a,first Q3,exitToWonly,14.23
+S25a,first Q3,RecW,42.80
+S25a,first Q3,RecP,1.71
+S25a,first Q3,gap,0.453
+S25a,first Q4,O,52.10
+S25a,first Q4,W,71.75
+S25a,first Q4,P,53.30
+S25a,first Q4,Wonly,18.45
+S25a,first Q4,Ponly,0.000
+S25a,first Q4,exitO,47.59
+S25a,first Q4,exitToWonly,18.36
+S25a,first Q4,RecW,41.02
+S25a,first Q4,RecP,2.50
+S25a,first Q4,gap,0.498
+S25a,early Q1,O,52.30
+S25a,early Q1,W,83.13
+S25a,early Q1,P,53.78
+S25a,early Q1,Wonly,29.37
+S25a,early Q1,Ponly,0.017
+S25a,early Q1,exitO,43.78
+S25a,early Q1,exitToWonly,27.16
+S25a,early Q1,RecW,64.62
+S25a,early Q1,RecP,3.10
+S25a,early Q1,gap,0.625
+S25a,early Q2,O,48.13
+S25a,early Q2,W,81.32
+S25a,early Q2,P,49.49
+S25a,early Q2,Wonly,31.84
+S25a,early Q2,Ponly,0.016
+S25a,early Q2,exitO,48.61
+S25a,early Q2,exitToWonly,29.89
+S25a,early Q2,RecW,63.99
+S25a,early Q2,RecP,2.64
+S25a,early Q2,gap,0.701
+S25a,early Q3,O,50.95
+S25a,early Q3,W,80.22
+S25a,early Q3,P,52.50
+S25a,early Q3,Wonly,27.74
+S25a,early Q3,Ponly,0.021
+S25a,early Q3,exitO,45.51
+S25a,early Q3,exitToWonly,25.59
+S25a,early Q3,RecW,59.66
+S25a,early Q3,RecP,3.15
+S25a,early Q3,gap,0.753
+S25a,early Q4,O,51.08
+S25a,early Q4,W,80.50
+S25a,early Q4,P,53.75
+S25a,early Q4,Wonly,26.77
+S25a,early Q4,Ponly,0.017
+S25a,early Q4,exitO,45.69
+S25a,early Q4,exitToWonly,24.95
+S25a,early Q4,RecW,60.14
+S25a,early Q4,RecP,5.45
+S25a,early Q4,gap,0.805
+S25b,48 AC 8,first,1.18
+S25b,48 AC 8,first_lo,0.31
+S25b,48 AC 8,first_hi,2.08
+S25b,48 AC 8,first_holm,0.125
+S25b,48 AC 8,early,18.28
+S25b,48 AC 8,early_lo,15.72
+S25b,48 AC 8,early_hi,20.84
+S25b,48 AC 8,early_holm,0.003
+S25b,48 AC 8,uniform,1.49
+S25b,48 AC 8,uniform_lo,0.53
+S25b,48 AC 8,uniform_hi,2.48
+S25b,48 AC 8,gap,0.215
+S25b,48 AC 16,first,6.87
+S25b,48 AC 16,first_lo,4.84
+S25b,48 AC 16,first_hi,8.97
+S25b,48 AC 16,first_holm,0.003
+S25b,48 AC 16,early,-2.59
+S25b,48 AC 16,early_lo,-4.72
+S25b,48 AC 16,early_hi,-0.35
+S25b,48 AC 16,early_holm,0.207
+S25b,48 AC 16,uniform,19.58
+S25b,48 AC 16,uniform_lo,15.82
+S25b,48 AC 16,uniform_hi,23.50
+S25b,48 AC 16,gap,0.168
+S25b,48 MP 8,first,1.11
+S25b,48 MP 8,first_lo,0.31
+S25b,48 MP 8,first_hi,1.94
+S25b,48 MP 8,first_holm,0.123
+S25b,48 MP 8,early,18.83
+S25b,48 MP 8,early_lo,16.15
+S25b,48 MP 8,early_hi,21.57
+S25b,48 MP 8,early_holm,0.003
+S25b,48 MP 8,uniform,1.57
+S25b,48 MP 8,uniform_lo,0.62
+S25b,48 MP 8,uniform_hi,2.54
+S25b,48 MP 8,gap,0.209
+S25b,48 MP 16,first,10.99
+S25b,48 MP 16,first_lo,8.36
+S25b,48 MP 16,first_hi,13.68
+S25b,48 MP 16,first_holm,0.003
+S25b,48 MP 16,early,-2.98
+S25b,48 MP 16,early_lo,-5.21
+S25b,48 MP 16,early_hi,-0.71
+S25b,48 MP 16,early_holm,0.125
+S25b,48 MP 16,uniform,21.20
+S25b,48 MP 16,uniform_lo,17.17
+S25b,48 MP 16,uniform_hi,25.36
+S25b,48 MP 16,gap,0.389
+S25b,192 AC 8,first,0.42
+S25b,192 AC 8,first_lo,-0.30
+S25b,192 AC 8,first_hi,1.13
+S25b,192 AC 8,first_holm,1.000
+S25b,192 AC 8,early,8.43
+S25b,192 AC 8,early_lo,6.51
+S25b,192 AC 8,early_hi,10.38
+S25b,192 AC 8,early_holm,0.003
+S25b,192 AC 8,uniform,1.23
+S25b,192 AC 8,uniform_lo,0.25
+S25b,192 AC 8,uniform_hi,2.20
+S25b,192 AC 8,gap,0.093
+S25b,192 AC 16,first,16.62
+S25b,192 AC 16,first_lo,13.26
+S25b,192 AC 16,first_hi,19.99
+S25b,192 AC 16,first_holm,0.003
+S25b,192 AC 16,early,0.95
+S25b,192 AC 16,early_lo,-1.44
+S25b,192 AC 16,early_hi,3.40
+S25b,192 AC 16,early_holm,1.000
+S25b,192 AC 16,uniform,21.28
+S25b,192 AC 16,uniform_lo,17.20
+S25b,192 AC 16,uniform_hi,25.45
+S25b,192 AC 16,gap,0.418
+S25b,192 MP 8,first,0.55
+S25b,192 MP 8,first_lo,-0.12
+S25b,192 MP 8,first_hi,1.23
+S25b,192 MP 8,first_holm,0.838
+S25b,192 MP 8,early,12.40
+S25b,192 MP 8,early_lo,10.35
+S25b,192 MP 8,early_hi,14.48
+S25b,192 MP 8,early_holm,0.003
+S25b,192 MP 8,uniform,1.38
+S25b,192 MP 8,uniform_lo,0.40
+S25b,192 MP 8,uniform_hi,2.37
+S25b,192 MP 8,gap,0.091
+S25b,192 MP 16,first,16.72
+S25b,192 MP 16,first_lo,13.36
+S25b,192 MP 16,first_hi,20.14
+S25b,192 MP 16,first_holm,0.003
+S25b,192 MP 16,early,-0.96
+S25b,192 MP 16,early_lo,-3.63
+S25b,192 MP 16,early_hi,1.78
+S25b,192 MP 16,early_holm,1.000
+S25b,192 MP 16,uniform,21.35
+S25b,192 MP 16,uniform_lo,17.29
+S25b,192 MP 16,uniform_hi,25.51
+S25b,192 MP 16,gap,0.392
+S26a,-8 1,unstable_pct,29.08
+S26a,-8 1,unstable_pct_lo,26.19
+S26a,-8 1,unstable_pct_hi,32.02
+S26a,-8 1,pooled_pct,32.33
+S26a,-8 1,damped_pct,70.92
+S26a,-8 1,D_rms,0.0005
+S26a,-8 4,unstable_pct,29.88
+S26a,-8 4,unstable_pct_lo,26.63
+S26a,-8 4,unstable_pct_hi,33.16
+S26a,-8 4,pooled_pct,33.88
+S26a,-8 4,damped_pct,70.12
+S26a,-8 4,D_rms,0.0251
+S26a,-8 8,unstable_pct,33.79
+S26a,-8 8,unstable_pct_lo,29.93
+S26a,-8 8,unstable_pct_hi,37.64
+S26a,-8 8,pooled_pct,39.05
+S26a,-8 8,damped_pct,66.21
+S26a,-8 8,D_rms,0.1098
+S26a,-8 16,unstable_pct,45.58
+S26a,-8 16,unstable_pct_lo,41.59
+S26a,-8 16,unstable_pct_hi,49.46
+S26a,-8 16,pooled_pct,55.65
+S26a,-8 16,damped_pct,54.42
+S26a,-8 16,D_rms,0.2184
+S26a,8 1,unstable_pct,29.06
+S26a,8 1,unstable_pct_lo,26.17
+S26a,8 1,unstable_pct_hi,31.99
+S26a,8 1,pooled_pct,32.30
+S26a,8 1,damped_pct,70.94
+S26a,8 1,D_rms,0.0005
+S26a,8 4,unstable_pct,28.82
+S26a,8 4,unstable_pct_lo,25.62
+S26a,8 4,unstable_pct_hi,32.06
+S26a,8 4,pooled_pct,32.64
+S26a,8 4,damped_pct,71.18
+S26a,8 4,D_rms,0.0259
+S26a,8 8,unstable_pct,29.34
+S26a,8 8,unstable_pct_lo,25.63
+S26a,8 8,unstable_pct_hi,33.04
+S26a,8 8,pooled_pct,33.48
+S26a,8 8,damped_pct,70.66
+S26a,8 8,D_rms,0.1271
+S26a,8 16,unstable_pct,46.33
+S26a,8 16,unstable_pct_lo,42.75
+S26a,8 16,unstable_pct_hi,49.86
+S26a,8 16,pooled_pct,52.84
+S26a,8 16,damped_pct,53.67
+S26a,8 16,D_rms,0.2935
+S26b,first curvature,pearson,-0.087
+S26b,first curvature,spearman,-0.017
+S26b,first curvature,Q1_loss,13.54
+S26b,first curvature,Q4_loss,13.67
+S26b,first curvature,Q4minusQ1,0.13
+S26b,first growth,pearson,-0.243
+S26b,first growth,spearman,-0.241
+S26b,first growth,Q1_loss,14.15
+S26b,first growth,Q4_loss,11.35
+S26b,first growth,Q4minusQ1,-2.79
+S26b,first D16,pearson,-0.315
+S26b,first D16,spearman,-0.327
+S26b,first D16,Q1_loss,15.07
+S26b,first D16,Q4_loss,11.49
+S26b,first D16,Q4minusQ1,-3.59
+S26b,early curvature,pearson,-0.461
+S26b,early curvature,spearman,-0.497
+S26b,early curvature,Q1_loss,32.67
+S26b,early curvature,Q4_loss,25.28
+S26b,early curvature,Q4minusQ1,-7.39
+S26b,early growth,pearson,0.057
+S26b,early growth,spearman,0.100
+S26b,early growth,Q1_loss,27.39
+S26b,early growth,Q4_loss,28.34
+S26b,early growth,Q4minusQ1,0.95
+S26b,early D16,pearson,-0.371
+S26b,early D16,spearman,-0.278
+S26b,early D16,Q1_loss,29.21
+S26b,early D16,Q4_loss,26.01
+S26b,early D16,Q4minusQ1,-3.20
+S27a,n37 48 AC 8 R,contained,99.62
+S27a,n37 48 AC 8 R,contained_lo,99.31
+S27a,n37 48 AC 8 R,contained_hi,99.84
+S27a,n37 48 AC 8 R,raw,99.55
+S27a,n37 48 AC 8 R,sufficient,99.55
+S27a,n37 48 AC 8 R,Wonly,33.79
+S27a,n37 48 AC 8 R,Ponly,0.006
+S27a,n37 48 AC 8 R,rawFail,0.000
+S27a,n37 48 AC 16 R,contained,99.45
+S27a,n37 48 AC 16 R,contained_lo,99.24
+S27a,n37 48 AC 16 R,contained_hi,99.61
+S27a,n37 48 AC 16 R,raw,99.33
+S27a,n37 48 AC 16 R,sufficient,99.33
+S27a,n37 48 AC 16 R,Wonly,28.93
+S27a,n37 48 AC 16 R,Ponly,0.018
+S27a,n37 48 AC 16 R,rawFail,0.000
+S27a,n37 48 MP 8 R,contained,99.50
+S27a,n37 48 MP 8 R,contained_lo,99.10
+S27a,n37 48 MP 8 R,contained_hi,99.79
+S27a,n37 48 MP 8 R,raw,99.42
+S27a,n37 48 MP 8 R,sufficient,99.42
+S27a,n37 48 MP 8 R,Wonly,36.08
+S27a,n37 48 MP 8 R,Ponly,0.008
+S27a,n37 48 MP 8 R,rawFail,0.000
+S27a,n37 48 MP 16 R,contained,99.38
+S27a,n37 48 MP 16 R,contained_lo,99.18
+S27a,n37 48 MP 16 R,contained_hi,99.54
+S27a,n37 48 MP 16 R,raw,99.21
+S27a,n37 48 MP 16 R,sufficient,99.21
+S27a,n37 48 MP 16 R,Wonly,35.06
+S27a,n37 48 MP 16 R,Ponly,0.004
+S27a,n37 48 MP 16 R,rawFail,0.000
+S27a,n37 48 AC 8 B,contained,99.49
+S27a,n37 48 AC 8 B,contained_lo,99.08
+S27a,n37 48 AC 8 B,contained_hi,99.77
+S27a,n37 48 AC 8 B,raw,99.58
+S27a,n37 48 AC 8 B,sufficient,82.04
+S27a,n37 48 AC 8 B,Wonly,33.83
+S27a,n37 48 AC 8 B,Ponly,0.011
+S27a,n37 48 AC 8 B,rawFail,0.094
+S27a,n37 48 AC 16 B,contained,99.06
+S27a,n37 48 AC 16 B,contained_lo,98.78
+S27a,n37 48 AC 16 B,contained_hi,99.29
+S27a,n37 48 AC 16 B,raw,99.35
+S27a,n37 48 AC 16 B,sufficient,46.57
+S27a,n37 48 AC 16 B,Wonly,28.19
+S27a,n37 48 AC 16 B,Ponly,0.038
+S27a,n37 48 AC 16 B,rawFail,0.299
+S27a,n37 48 MP 8 B,contained,99.40
+S27a,n37 48 MP 8 B,contained_lo,98.96
+S27a,n37 48 MP 8 B,contained_hi,99.73
+S27a,n37 48 MP 8 B,raw,99.49
+S27a,n37 48 MP 8 B,sufficient,87.10
+S27a,n37 48 MP 8 B,Wonly,35.63
+S27a,n37 48 MP 8 B,Ponly,0.011
+S27a,n37 48 MP 8 B,rawFail,0.107
+S27a,n37 48 MP 16 B,contained,98.85
+S27a,n37 48 MP 16 B,contained_lo,98.58
+S27a,n37 48 MP 16 B,contained_hi,99.07
+S27a,n37 48 MP 16 B,raw,99.24
+S27a,n37 48 MP 16 B,sufficient,67.93
+S27a,n37 48 MP 16 B,Wonly,32.52
+S27a,n37 48 MP 16 B,Ponly,0.016
+S27a,n37 48 MP 16 B,rawFail,0.409
+S27a,n37 192 AC 8 R,contained,99.77
+S27a,n37 192 AC 8 R,contained_lo,99.52
+S27a,n37 192 AC 8 R,contained_hi,99.94
+S27a,n37 192 AC 8 R,raw,99.44
+S27a,n37 192 AC 8 R,sufficient,99.44
+S27a,n37 192 AC 8 R,Wonly,19.77
+S27a,n37 192 AC 8 R,Ponly,0.009
+S27a,n37 192 AC 8 R,rawFail,0.000
+S27a,n37 192 AC 16 R,contained,98.75
+S27a,n37 192 AC 16 R,contained_lo,97.85
+S27a,n37 192 AC 16 R,contained_hi,99.43
+S27a,n37 192 AC 16 R,raw,97.30
+S27a,n37 192 AC 16 R,sufficient,97.30
+S27a,n37 192 AC 16 R,Wonly,38.20
+S27a,n37 192 AC 16 R,Ponly,0.075
+S27a,n37 192 AC 16 R,rawFail,0.000
+S27a,n37 192 MP 8 R,contained,99.84
+S27a,n37 192 MP 8 R,contained_lo,99.64
+S27a,n37 192 MP 8 R,contained_hi,99.96
+S27a,n37 192 MP 8 R,raw,99.39
+S27a,n37 192 MP 8 R,sufficient,99.39
+S27a,n37 192 MP 8 R,Wonly,25.10
+S27a,n37 192 MP 8 R,Ponly,0.010
+S27a,n37 192 MP 8 R,rawFail,0.000
+S27a,n37 192 MP 16 R,contained,98.81
+S27a,n37 192 MP 16 R,contained_lo,97.95
+S27a,n37 192 MP 16 R,contained_hi,99.47
+S27a,n37 192 MP 16 R,raw,97.24
+S27a,n37 192 MP 16 R,sufficient,97.24
+S27a,n37 192 MP 16 R,Wonly,38.37
+S27a,n37 192 MP 16 R,Ponly,0.069
+S27a,n37 192 MP 16 R,rawFail,0.0001
+S27a,n37 192 AC 8 B,contained,98.96
+S27a,n37 192 AC 8 B,contained_lo,98.42
+S27a,n37 192 AC 8 B,contained_hi,99.37
+S27a,n37 192 AC 8 B,raw,99.72
+S27a,n37 192 AC 8 B,sufficient,43.65
+S27a,n37 192 AC 8 B,Wonly,18.99
+S27a,n37 192 AC 8 B,Ponly,0.073
+S27a,n37 192 AC 8 B,rawFail,0.793
+S27a,n37 192 AC 16 B,contained,93.89
+S27a,n37 192 AC 16 B,contained_lo,92.09
+S27a,n37 192 AC 16 B,contained_hi,95.36
+S27a,n37 192 AC 16 B,raw,97.61
+S27a,n37 192 AC 16 B,sufficient,79.79
+S27a,n37 192 AC 16 B,Wonly,36.08
+S27a,n37 192 AC 16 B,Ponly,0.401
+S27a,n37 192 AC 16 B,rawFail,3.751
+S27a,n37 192 MP 8 B,contained,98.64
+S27a,n37 192 MP 8 B,contained_lo,97.90
+S27a,n37 192 MP 8 B,contained_hi,99.20
+S27a,n37 192 MP 8 B,raw,99.69
+S27a,n37 192 MP 8 B,sufficient,55.32
+S27a,n37 192 MP 8 B,Wonly,23.85
+S27a,n37 192 MP 8 B,Ponly,0.095
+S27a,n37 192 MP 8 B,rawFail,1.070
+S27a,n37 192 MP 16 B,contained,93.92
+S27a,n37 192 MP 16 B,contained_lo,92.12
+S27a,n37 192 MP 16 B,contained_hi,95.38
+S27a,n37 192 MP 16 B,raw,97.61
+S27a,n37 192 MP 16 B,sufficient,82.58
+S27a,n37 192 MP 16 B,Wonly,34.43
+S27a,n37 192 MP 16 B,Ponly,0.291
+S27a,n37 192 MP 16 B,rawFail,3.750
+S27a,reg 48 AC 8 R,contained,99.72
+S27a,reg 48 AC 8 R,contained_lo,99.41
+S27a,reg 48 AC 8 R,contained_hi,99.91
+S27a,reg 48 AC 8 R,raw,99.68
+S27a,reg 48 AC 8 R,sufficient,99.68
+S27a,reg 48 AC 8 R,Wonly,33.63
+S27a,reg 48 AC 8 R,Ponly,0.013
+S27a,reg 48 AC 8 R,rawFail,0.000
+S27a,reg 48 AC 16 R,contained,99.47
+S27a,reg 48 AC 16 R,contained_lo,99.29
+S27a,reg 48 AC 16 R,contained_hi,99.63
+S27a,reg 48 AC 16 R,raw,99.37
+S27a,reg 48 AC 16 R,sufficient,99.37
+S27a,reg 48 AC 16 R,Wonly,27.96
+S27a,reg 48 AC 16 R,Ponly,0.020
+S27a,reg 48 AC 16 R,rawFail,0.000
+S27a,reg 48 MP 8 R,contained,99.67
+S27a,reg 48 MP 8 R,contained_lo,99.31
+S27a,reg 48 MP 8 R,contained_hi,99.89
+S27a,reg 48 MP 8 R,raw,99.59
+S27a,reg 48 MP 8 R,sufficient,99.59
+S27a,reg 48 MP 8 R,Wonly,35.99
+S27a,reg 48 MP 8 R,Ponly,0.013
+S27a,reg 48 MP 8 R,rawFail,0.000
+S27a,reg 48 MP 16 R,contained,99.41
+S27a,reg 48 MP 16 R,contained_lo,99.17
+S27a,reg 48 MP 16 R,contained_hi,99.58
+S27a,reg 48 MP 16 R,raw,99.24
+S27a,reg 48 MP 16 R,sufficient,99.24
+S27a,reg 48 MP 16 R,Wonly,33.89
+S27a,reg 48 MP 16 R,Ponly,0.003
+S27a,reg 48 MP 16 R,rawFail,0.0002
+S27b,0.015,width_pearson,0.814
+S27b,0.015,width_spearman,0.762
+S27b,0.015,width_slope,0.454
+S27b,0.015,loss_pearson,0.838
+S27b,0.015,loss_spearman,0.776
+S27b,0.015,loss_slope,68.87
+S27b,0.030,width_pearson,0.823
+S27b,0.030,width_spearman,0.772
+S27b,0.030,width_slope,0.292
+S27b,0.030,loss_pearson,0.849
+S27b,0.030,loss_spearman,0.794
+S27b,0.030,loss_slope,39.94
+S27b,0.050,width_pearson,0.825
+S27b,0.050,width_spearman,0.766
+S27b,0.050,width_slope,0.229
+S27b,0.050,loss_pearson,0.838
+S27b,0.050,loss_spearman,0.791
+S27b,0.050,loss_slope,27.17
+S27b,0.100,width_pearson,0.796
+S27b,0.100,width_spearman,0.722
+S27b,0.100,width_slope,0.182
+S27b,0.100,loss_pearson,0.762
+S27b,0.100,loss_spearman,0.744
+S27b,0.100,loss_slope,16.06
+S27b,0.200,width_pearson,0.634
+S27b,0.200,width_spearman,0.570
+S27b,0.200,width_slope,0.149
+S27b,0.200,loss_pearson,0.518
+S27b,0.200,loss_spearman,0.569
+S27b,0.200,loss_slope,7.78
+S27b,0.400,width_pearson,0.296
+S27b,0.400,width_spearman,0.317
+S27b,0.400,width_slope,0.110
+S27b,0.400,loss_pearson,0.119
+S27b,0.400,loss_spearman,0.113
+S27b,0.400,loss_slope,1.53

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this version of the software. Cite the companion data and models separately when used."
+type: software
+title: "Floored prediction intervals under delayed feedback"
+version: "1.0.0"
+license: BSD-3-Clause
+authors:
+  - name: "Contributors to Floored Prediction Intervals"
+keywords:
+  - prediction intervals
+  - delayed feedback
+  - Kuramoto-Sivashinsky
+  - uncertainty quantification

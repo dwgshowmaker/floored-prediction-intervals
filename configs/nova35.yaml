@@ -1,0 +1,17 @@
+stage: 35
+root: 1131000000
+screen_key: 1151100001
+bootstrap_root: 1149000000
+counts: {screen: 8, dev: 64, match: 128, periodic: 160, breach: 160}
+block: 16
+feedback: [0,0.25,0.5,0.75,1]
+history_H: [1,2,3]
+step_factors: [0.5,1,2]
+lags_H: [0,0.5,1]
+predict_penalty: 1
+practical: 1
+confirm: ks
+tests: [H1,H2,H3,H4,H5,H6]
+two_sided: [H5,H6]
+sample: [0,0,0]
+

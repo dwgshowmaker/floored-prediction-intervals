@@ -1,0 +1,26 @@
+stage: 37
+branches: [0, -4, 4, -8, 8, -16, 16]
+h: [1, 4, 8, 16]
+history: [S, L, D]
+methods: [AC, MP]
+panels: 5
+n: 160
+screen: 2
+block: 16
+short: 48
+tau: 192
+lookback: 16
+noise: 0.02
+amp: 1.5
+rho: 0.4
+gain_diagnostic: [0.015, 0.03, 0.05, 0.10, 0.20, 0.40]
+root: 1361000000
+noise_offset: 10000
+screen_root: 1362000000
+synthetic: 1363000000
+bootstrap_key: 1364000000
+reps: 10000
+votes: 4
+level: 0.05
+practical: 1
+tests: [T1, T2, T3, T4, T5, T6]

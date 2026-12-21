@@ -1,0 +1,23 @@
+stage: 31
+base_run_id: W12-N18_W22-N30
+root: 831000000
+system_stride: 1000000
+split_offsets: {dev: 0, periodic: 100000, breach: 200000}
+obs_offset: 10000
+direction_offset: 60000
+valid: 64
+eval: 640
+methods: [F, T, Th, Sh]
+alpha_F: 0.10
+alpha_T: {rossler: 0.020, two: 0.025, ks: 0.005}
+eta: {rossler: 0.03, two: 0.24, ks: 0.12}
+alpha_grid: [0, 0.10, 41]
+bootstrap: 10000
+bootstrap_root: 849000000
+margin_pp: -1.0
+match_pct: 2.0
+fwer: 0.05
+agree: 4
+low: 0.80
+guard: 0.89
+protected: 97b07b3c143b14a5d8abfe124797552ecb0f35da0c4f3e47d6288800f8a6f0b2

@@ -1,0 +1,39 @@
+[project]
+name = "floored-prediction-intervals"
+version = "1.0.0"
+license = "BSD-3-Clause"
+description = "Delayed interval feedback in a drifting chaotic field"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.5.5", "scipy==1.18.1", "pandas==3.1.2",
+    "matplotlib==3.11.2", "pyyaml==6.0.5",
+]
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+conflicts = [[{extra="cpu"}, {extra="cu130"}]]
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'", "sys_platform == 'linux' and platform_machine == 'x86_64'"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[project.optional-dependencies]
+cpu = ["torch==2.10.0"]
+cu130 = ["torch==2.10.0"]
+
+[[tool.uv.index]]
+name = "torch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+[[tool.uv.index]]
+name = "torch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+[tool.uv.sources]
+torch = [
+ {index = "torch-cpu", extra = "cpu"},
+ {index = "torch-cu130", extra = "cu130"},
+]
+

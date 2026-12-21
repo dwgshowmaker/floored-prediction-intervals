@@ -1,0 +1,25 @@
+stage: 34
+root: 1031000000
+bootstrap_root: 1049000000
+screen_keys: [1051100001,1051100002,1051100003,1051100004]
+source: 256
+valid: 32
+match_n: 128
+eval: 160
+roles: [source, tune_periodic, tune_breach, match, test_periodic, test_breach]
+step: 1
+ridge: 1.e-9
+block: 16
+calibration: N30
+daci: {initial: 0.1, window: 250, projection: [0.008,0.992]}
+pid: {tail: 0.05, window: 256, KI: 2, Tg: 5000, clip: 1.56, theta_grid: [0.001,0.999,101]}
+sa: {life: 8, scale: sqrt3_max}
+levels: [G,P,L,PL]
+scales: [max,max,max,max,max,max,range,range]
+grid:
+  AC: [0.015,0.03,0.1,0.2,0.4,0.8,0.1,0.2]
+  MP: [0.015,0.03,0.1,0.2,0.4,0.8,0.1,0.2]
+  DA: [0.001,0.002,0.004,0.008,0.016,0.032,0.064,0.128]
+  SA: [0.125,0.25,0.5,1,1.5,2,3,4]
+  QT: [0.125,0.25,0.5,1,1.5,2,3,4]
+  RW: [0.1,0.5,1,2,5,10,50,100]
