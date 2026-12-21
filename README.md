@@ -19,15 +19,25 @@ Recovery measures the fraction of O's misses covered by the policy. P has lower 
 
 ## Quick start
 
-Download the software and the [companion data archive](DATA_AVAILABILITY.md) for version 1.0.0. Extract `zenodo_assets/` beside the software directory. Run the following commands from the directory containing `pyproject.toml` with [uv](https://docs.astral.sh/uv/). The project pins Python 3.12.4.
+Run the tests from the repository root with [uv](https://docs.astral.sh/uv/) and Python 3.12.4. The controller and wind-tunnel tests use small examples included here. Tests that need the original simulation blocks or a C++ compiler are skipped when those resources are unavailable.
 
 ```sh
 uv sync --locked
-uv run --locked python -m scripts.quick
 uv run --locked python -m pytest -q
 ```
 
-The quick check hashes the data, reads the N36 family blocks, reconstructs the main results, checks the Python and C++ implementations when g++ is available, and draws Fig. 1. Use `--no-figure` without Arial and `--no-native` without OpenMP. The data are required even for the numerical-only route. For the full figure and table build, see [REPRODUCE.md](REPRODUCE.md).
+## Train and calibrate new models
+
+The training program generates simulated trajectories from the [configured seeds and parameters](models/training.json). On a CUDA-capable machine with the [required toolchain](docs/models.md#optional-computation-from-seeds), run these commands with fresh output directories.
+
+```sh
+uv run --locked --extra cu130 python -m models.train --output outputs/retraining
+uv run --locked --extra cu130 python -m models.calibrate --assets outputs/retraining --device cuda --output outputs/recalibrated
+```
+
+These commands train new models and compute calibration thresholds. The time budget for each radius network is fixed, so update counts and fitted parameters can vary across GPUs.
+
+The original model weights and full simulation outputs are outside this repository. Reconstructing the reported figures and tables from the original runs requires those files. See [data availability](DATA_AVAILABILITY.md) and the [reproduction guide](REPRODUCE.md).
 
 ## Contents
 
@@ -44,12 +54,12 @@ The quick check hashes the data, reads the N36 family blocks, reconstructs the m
 
 ## Computing requirements and models
 
-The numerical checks use CPU NumPy, pandas and SciPy. Drawing uses Matplotlib and Arial. The complete table build requires g++ with C++17 and OpenMP. The software targets Windows x64 and Linux x86-64. Testing was on Windows. The [model package](docs/models.md) contains 30 selected radius networks and 30 paired centres in the companion data. Install the `cpu` extra for model checks or `cu130` for the original CUDA family. Only the training path requires a CUDA GPU. No training starts during verification.
+The numerical checks use CPU NumPy, pandas and SciPy. Drawing uses Matplotlib and Arial. The complete table build requires g++ with C++17 and OpenMP. The software targets Windows x64 and Linux x86-64. Testing was on Windows. The [model guide](docs/models.md) describes training, calibration and inference. Running the tests does not launch training.
 
 ## Citation and licenses
 
-Use [CITATION.cff](CITATION.cff) to cite the software. Cite the data and weights separately when using them. The [wind-tunnel guide](docs/wind.md) lists the original data providers and the transformations applied to their measurements.
+Use [CITATION.cff](CITATION.cff) to cite the software. The [wind-tunnel guide](docs/wind.md) lists the original data providers and the transformations applied to their measurements.
 
 - The original software, including the tests and analysis scripts, uses the [BSD 3-Clause License](LICENSE).
-- Original research data, including numerical reference tables and example datasets, and the companion model weights use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit **Floored Prediction Intervals**, link to the source and license, and indicate changes. See [data and code availability](DATA_AVAILABILITY.md).
+- Original research data, including numerical reference tables and example datasets, and any separately distributed original model weights use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit **Floored Prediction Intervals**, link to the source and license, and indicate changes. See [data and code availability](DATA_AVAILABILITY.md).
 - Third-party material retains its own terms. See [third-party notices](THIRD_PARTY_NOTICES.md).

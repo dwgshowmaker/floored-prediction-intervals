@@ -4,17 +4,21 @@ All commands start in the software directory. Use a fresh output folder for each
 
 ## Install and verify
 
-1. Place the extracted `zenodo_assets/` directory beside the software directory. Check downloaded ZIPs against the supplied SHA256SUMS when available. [Data and code availability](DATA_AVAILABILITY.md) provides a command that verifies the pinned data archive before extraction.
-2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and a 64-bit Python 3.12.4 runtime. Use `uv python install 3.12.4` if needed. The lock supports Windows AMD64 and Linux x86-64. Use a fresh environment and keep the provided lock file.
-3. Install g++ with C++17 and OpenMP for the native checks. MinGW-w64 GCC 14.2 was exercised. Arial is needed for reference plots. On a machine without it, use the numerical routes below. The software does not supply fonts.
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and a 64-bit Python 3.12.4 runtime. Use `uv python install 3.12.4` if needed. The lock supports Windows AMD64 and Linux x86-64. Use a fresh environment and keep the provided lock file.
+2. Install g++ with C++17 and OpenMP for the native checks. MinGW-w64 GCC 14.2 was exercised. Arial is needed for reference plots. On a machine without it, use the numerical routes below. The software does not supply fonts.
 
 ```sh
 uv sync --locked
-uv run --locked python -m scripts.assets
 uv run --locked python -m pytest -q
 ```
 
 The base workflow uses NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, Matplotlib 3.11.2 and PyYAML 6.0.5. All model commands add PyTorch 2.10.0. Choose one extra, `--extra cpu` or `--extra cu130`. Pass the same extra to subsequent uv runs that need PyTorch. The original CUDA 13.0 environment used an RTX 4060 Laptop GPU. These release checks used CPU inference on Windows. Linux and fresh GPU training are unverified.
+
+To run a new experiment, start with [training and calibration](README.md#train-and-calibrate-new-models). The tests above skip checks with missing optional inputs.
+
+## Replaying the original runs
+
+Levels 1 and 2 require the original experiment files described in [data availability](DATA_AVAILABILITY.md). If you have these files, place the `zenodo_assets/` directory beside the software directory and run `uv run --locked python -m scripts.assets` to check its contents. This directory name is a local path. The files are not downloaded automatically.
 
 The default data layout requires no environment variables. The study entry points quick and reproduce also accept an absolute asset root through FLOOR_DATA. The default outputs stay in outputs/. The checked software archive carries SHA256SUMS covering its source files. To verify it before building, use `sha256sum -c SHA256SUMS` on Linux or compare ZIP digests with `Get-FileHash` on Windows.
 
@@ -27,7 +31,7 @@ uv run --locked --extra cpu python -m models.verify --assets ../zenodo_assets
 
 The first command validates the file set, reads all 50 regular N36 blocks, recomputes the primary comparisons, tests controller parity when g++ is present and redraws Fig. 1. See outputs/quick/numerical_checks.csv. The measured first run after environment setup took about eight seconds. The separate model check opens every frozen tensor pair and verifies 60 calibration ranks. With a compiler, append `--dynamics` for an independent integration and inference check in each system.
 
-Use `uv run --locked python -m scripts.quick --no-native --no-figure` on a minimal machine. Follow the [controller guide](docs/controller.md) for the compiler-free NumPy oracle, exact g++ commands and the optional external R check. An omitted native comparison is a skip.
+With the original data, use `uv run --locked python -m scripts.quick --no-native --no-figure` to omit compilation and plotting. Follow the [controller guide](docs/controller.md) for the compiler-free NumPy oracle, exact g++ commands and the optional external R check. An omitted native comparison is a skip.
 
 ## Level 2 — All figures and tables
 
