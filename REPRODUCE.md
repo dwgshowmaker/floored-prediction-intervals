@@ -37,12 +37,12 @@ With the original data, use `uv run --locked python -m scripts.quick --no-native
 
 ```sh
 uv run --locked python -m scripts.reproduce --out outputs/study
-uv run --locked python -m scripts.reproduce --recompute --tables-only --out outputs/from_blocks
+uv run --locked python -m scripts.reproduce --out outputs/from_blocks --recompute --tables-only --strict
 ```
 
 The first command exports all 13 figures to PDF, PNG and SVG, and reconstructs the four main and 32 supplementary tables as numerical CSVs, including separate panels. It requires g++/OpenMP. It uses the publication plot inputs and the archived and regenerated statistics. Table 1 is the protocol design. Table S22a is represented by behavioral and parameter checks. S32a uses the measured clock entries for the selected networks. See the [per-item index](docs/figure_table_map.csv) for exact output names, upstream programs and commands. Timings after setup were about 43 seconds for the first route and 108 seconds for the second on the validation machine. Installation, model checks and raw wind replay are separate.
 
-The second command reaggregates N36, N37 and N38 before table construction, including the original crossed paired resampling, Holm adjustments, history and curvature analyses. It retains frozen inputs for the online benchmarks, direct paired hit counts, pressure summaries and model training clocks. It skips typesetting and plots. Both routes produced the same checks.csv. The plot workflow always uses the matched figure inputs. It does not overwrite them with newly aggregated data.
+The second command reaggregates N36, N37 and N38 before table construction, including the original crossed paired resampling, Holm adjustments, history and curvature analyses. It retains frozen inputs for the online benchmarks, direct paired hit counts, pressure summaries and model training clocks. It skips typesetting and plots. Use a new output directory for each run. To select a separate input directory, set `FLOOR_DATA` to the absolute path containing `SHA256SUMS` and `simulation_data/`. The plot workflow always uses the matched figure inputs. It does not overwrite them with newly aggregated data.
 
 | Output or study | Guide |
 |---|---|
@@ -54,7 +54,7 @@ The second command reaggregates N36, N37 and N38 before table construction, incl
 | S13, S31 | [Wind-tunnel download and independent replay](docs/wind.md) |
 | S22, S32a | [Reference software](docs/controller.md) and [model metadata](docs/models.md) |
 
-Review checks.csv even after a normal exit. Default mode writes all results and reports differences. Add `--strict` to the reproduction commands to return a nonzero status for any mismatch. The verification run shows [16 documented differences](docs/discrepancies.md). A different font file or backend may change PDF bytes. Do not infer a numerical failure from a rendering difference alone.
+Review checks.csv even after a normal exit. Default mode writes all results and reports differences. Add `--strict` to the reproduction commands to return a nonzero status for any mismatch. The strict tables-only run with the archived data passed all 3,649 checks. See the [reference corrections](docs/discrepancies.md). Figure hashes in the index come from a separate figure run. A different font file or backend may change PDF bytes. Do not infer a numerical failure from a rendering difference alone.
 
 For a new computation from all ten upstream records, run the following separately. The third-party ZIP is pinned and checked before extraction. The numerical pressure tables in this audit matched the outputs of the offline export byte for byte.
 

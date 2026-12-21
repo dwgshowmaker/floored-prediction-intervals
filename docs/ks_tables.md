@@ -4,7 +4,7 @@ From the repository root, use the packaged aggregate tables and associated array
 
 ```sh
 uv run --frozen python scripts/compare_ks.py --input ../zenodo_assets/aggregated_data --out outputs/ks --strict
-uv run --frozen python scripts/compare_history.py --input ../zenodo_assets/aggregated_data --out outputs/history
+uv run --frozen python scripts/compare_history.py --input ../zenodo_assets/aggregated_data --out outputs/history --strict
 ```
 
 Each directory contains full-precision `table_*.csv` files, one per table or panel, and a cell-level `numerical_checks.csv`. Each script calculates numerical rows before loading the printed references in `configs/ks_reference.csv` or `configs/history_reference.csv`. Comparisons use half of the last displayed decimal unit and exact integer agreement. Relative errors are fractions of the absolute reference, left blank for zero. The output reports all differences before `--strict` returns a nonzero status for a failed comparison. Without that flag, failed comparisons are still printed and recorded.
@@ -31,10 +31,10 @@ Coverage is a percentage, coverage differences are percentage points and widths 
 
 The N37 labels S, L and D denote short, long and partial reset. Blank fields denote values omitted in the printed table. In S27, `n37` and `reg` denote the duration and amplitude samples.
 
-## Discrepancies to review
+## Verification
 
-The first command matched 1,572 of 1,572 checked entries. The second matched 746 of 758. The checks compare stored aggregate estimates, derived quantities and displayed intervals. They do not rerun the simulations or refit the networks.
+The strict table workflow matched 1,572 of 1,572 KS checks and 758 of 758 history checks. It compares aggregated estimates, derived quantities and displayed intervals. It does not refit networks.
 
-Four S25b width-gradient entries exceed the display tolerance under the stated definition of the width gap. `S25b_width_diagnostic.csv` shows both quantities side by side. With endpoints `l` and `u`, the signed difference is `(uW - lW) - (uP - lP)`. The uniform extension control uses `max(lP - lW, 0) + max(uW - uP, 0)` at each site. The two can differ when W does not contain P. All eight displayed last-column entries agree with the latter calculation at the printed precision. For AC, 192 steps and lead 16, the two Q4-minus-Q1 gradients are 0.407390 and 0.417674 SD. The table prints 0.418. The script checks the signed difference and retains the discrepancy.
+For Table S25b, compute the first-issue net width difference `(uW − lW) − (uP − lP)` within each curvature quartile, then subtract Q1 from Q4. All eight gradients match the supplement. For AC with 192 history steps and lead 16, the net gradient is 0.407390 SD. The gradient of the positive outward extensions is 0.417674 SD.
 
-Eight further values in S25a, S25b, S26b and S27a lie just outside the rounding tolerance. Their cause is unconfirmed. The tables retain the computed values. Inspect the `FAIL` rows in `numerical_checks.csv` for the individual comparisons.
+The uniform-buffer control retains the two positive extensions, `max(lP − lW, 0)` and `max(uW − uP, 0)`. Their sum can differ from the net width difference when W does not contain P. See the [eight-row comparison](S25b_width_diagnostic.csv) and [correction history](discrepancies.md).

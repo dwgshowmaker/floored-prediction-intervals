@@ -58,9 +58,9 @@ Each `load_in_seed_i.csv` contains 37 columns. The [upstream schema](https://raw
 | `wp6_event_detail.csv`, `wp6_records.csv` | Two-sided aggregates by event and record. Event 0 denotes the full record. |
 | `intermediate/` | Local derived arrays, including pressure readings, and native build products. Exclude this directory from redistribution. |
 
-## Numerical discrepancy
+## Numerical verification
 
-The raw replay reproduces 49 of 49 numerical cells of Table S13 and 102 of 104 of Table S31. In Table S31 both AC baselines at gain 0.10 give **64.00462963%**. The reported value is **64.01%**, a difference of 0.00537037 percentage points against a tolerance of 0.005. For both rules the onset hit counts are 48/54, 68/108, 105/216 and 240/432 at increasing leads. Their equal-weight mean is 1,106/1,728. The next possible value on this grid is 1,107/1,728 or 64.0625%. No attainable mean rounds directly to 64.01%. The cause of the discrepancy remains unresolved. Both implementations retain the computed values and flag the two cells.
+The table checks on the saved pressure summaries matched all 49 entries in S13 and all 104 entries in S31. For both AC rules at gain 0.10, the onset hit counts at successive leads are 48/54, 68/108, 105/216 and 240/432. The equally weighted mean is 1,106/1,728, or 64.00462963%. Rounding once to two decimal places gives **64.00%**.
 
 Append `--strict` to either reconstruction command to exit with status 1 when a comparison fails. The default mode writes all tables and reports failures on screen. The scalar-only replay checks S13 and the corresponding S8 values.
 

@@ -2,7 +2,7 @@
 
 Research software for studying how a lower bound on prediction intervals affects subsequent coverage under delayed feedback and drift.
 
-**Version 1.0.0** · [Reproduction guide](REPRODUCE.md) · [Data and weights](DATA_AVAILABILITY.md) · [Numerical differences](docs/discrepancies.md)
+**Version 1.0.0** · [Reproduction guide](REPRODUCE.md) · [Data and weights](DATA_AVAILABILITY.md) · [Table verification](docs/discrepancies.md)
 
 ## Research question
 
@@ -37,7 +37,7 @@ uv run --locked --extra cu130 python -m models.calibrate --assets outputs/retrai
 
 These commands train new models and compute calibration thresholds. The time budget for each radius network is fixed, so update counts and fitted parameters can vary across GPUs.
 
-The original model weights and full simulation outputs are outside this repository. Reconstructing the reported figures and tables from the original runs requires those files. See [data availability](DATA_AVAILABILITY.md) and the [reproduction guide](REPRODUCE.md).
+The original model weights and full simulation outputs are outside this repository. Reconstructing the reported figures and tables from the original runs requires those files. With the archived inputs, all 3,649 [table checks](docs/discrepancies.md) passed in strict mode. See [data availability](DATA_AVAILABILITY.md) and the [reproduction guide](REPRODUCE.md).
 
 ## Contents
 

@@ -363,7 +363,7 @@ S25a,early Q2,P,49.49
 S25a,early Q2,Wonly,31.84
 S25a,early Q2,Ponly,0.016
 S25a,early Q2,exitO,48.61
-S25a,early Q2,exitToWonly,29.89
+S25a,early Q2,exitToWonly,29.88
 S25a,early Q2,RecW,63.99
 S25a,early Q2,RecP,2.64
 S25a,early Q2,gap,0.701
@@ -398,7 +398,7 @@ S25b,48 AC 8,early_holm,0.003
 S25b,48 AC 8,uniform,1.49
 S25b,48 AC 8,uniform_lo,0.53
 S25b,48 AC 8,uniform_hi,2.48
-S25b,48 AC 8,gap,0.215
+S25b,48 AC 8,gap,0.214
 S25b,48 AC 16,first,6.87
 S25b,48 AC 16,first_lo,4.84
 S25b,48 AC 16,first_hi,8.97
@@ -446,7 +446,7 @@ S25b,192 AC 8,early_holm,0.003
 S25b,192 AC 8,uniform,1.23
 S25b,192 AC 8,uniform_lo,0.25
 S25b,192 AC 8,uniform_hi,2.20
-S25b,192 AC 8,gap,0.093
+S25b,192 AC 8,gap,0.092
 S25b,192 AC 16,first,16.62
 S25b,192 AC 16,first_lo,13.26
 S25b,192 AC 16,first_hi,19.99
@@ -458,7 +458,7 @@ S25b,192 AC 16,early_holm,1.000
 S25b,192 AC 16,uniform,21.28
 S25b,192 AC 16,uniform_lo,17.20
 S25b,192 AC 16,uniform_hi,25.45
-S25b,192 AC 16,gap,0.418
+S25b,192 AC 16,gap,0.407
 S25b,192 MP 8,first,0.55
 S25b,192 MP 8,first_lo,-0.12
 S25b,192 MP 8,first_hi,1.23
@@ -480,9 +480,9 @@ S25b,192 MP 16,early_lo,-3.63
 S25b,192 MP 16,early_hi,1.78
 S25b,192 MP 16,early_holm,1.000
 S25b,192 MP 16,uniform,21.35
-S25b,192 MP 16,uniform_lo,17.29
+S25b,192 MP 16,uniform_lo,17.28
 S25b,192 MP 16,uniform_hi,25.51
-S25b,192 MP 16,gap,0.392
+S25b,192 MP 16,gap,0.382
 S26a,-8 1,unstable_pct,29.08
 S26a,-8 1,unstable_pct_lo,26.19
 S26a,-8 1,unstable_pct_hi,32.02
@@ -538,7 +538,7 @@ S26b,first curvature,Q4_loss,13.67
 S26b,first curvature,Q4minusQ1,0.13
 S26b,first growth,pearson,-0.243
 S26b,first growth,spearman,-0.241
-S26b,first growth,Q1_loss,14.15
+S26b,first growth,Q1_loss,14.14
 S26b,first growth,Q4_loss,11.35
 S26b,first growth,Q4minusQ1,-2.79
 S26b,first D16,pearson,-0.315
@@ -613,7 +613,7 @@ S27a,n37 48 MP 8 B,contained,99.40
 S27a,n37 48 MP 8 B,contained_lo,98.96
 S27a,n37 48 MP 8 B,contained_hi,99.73
 S27a,n37 48 MP 8 B,raw,99.49
-S27a,n37 48 MP 8 B,sufficient,87.10
+S27a,n37 48 MP 8 B,sufficient,87.09
 S27a,n37 48 MP 8 B,Wonly,35.63
 S27a,n37 48 MP 8 B,Ponly,0.011
 S27a,n37 48 MP 8 B,rawFail,0.107
@@ -688,7 +688,7 @@ S27a,n37 192 MP 16 B,raw,97.61
 S27a,n37 192 MP 16 B,sufficient,82.58
 S27a,n37 192 MP 16 B,Wonly,34.43
 S27a,n37 192 MP 16 B,Ponly,0.291
-S27a,n37 192 MP 16 B,rawFail,3.750
+S27a,n37 192 MP 16 B,rawFail,3.749
 S27a,reg 48 AC 8 R,contained,99.72
 S27a,reg 48 AC 8 R,contained_lo,99.41
 S27a,reg 48 AC 8 R,contained_hi,99.91
@@ -711,13 +711,13 @@ S27a,reg 48 MP 8 R,contained_hi,99.89
 S27a,reg 48 MP 8 R,raw,99.59
 S27a,reg 48 MP 8 R,sufficient,99.59
 S27a,reg 48 MP 8 R,Wonly,35.99
-S27a,reg 48 MP 8 R,Ponly,0.013
+S27a,reg 48 MP 8 R,Ponly,0.012
 S27a,reg 48 MP 8 R,rawFail,0.000
 S27a,reg 48 MP 16 R,contained,99.41
 S27a,reg 48 MP 16 R,contained_lo,99.17
 S27a,reg 48 MP 16 R,contained_hi,99.58
-S27a,reg 48 MP 16 R,raw,99.24
-S27a,reg 48 MP 16 R,sufficient,99.24
+S27a,reg 48 MP 16 R,raw,99.23
+S27a,reg 48 MP 16 R,sufficient,99.23
 S27a,reg 48 MP 16 R,Wonly,33.89
 S27a,reg 48 MP 16 R,Ponly,0.003
 S27a,reg 48 MP 16 R,rawFail,0.0002

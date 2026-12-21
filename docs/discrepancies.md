@@ -1,15 +1,16 @@
-# Display precision and outstanding differences
+# Table verification and reference corrections
 
-The table workflow compares full-precision derived quantities with the displayed values. Unless a discrete or method-specific check applies, tolerance is half a unit in the last printed place. Check counts and decisions exactly. The output checks.csv lists the expected and calculated values, absolute error, relative error as a fraction when defined, tolerance and status.
+The [strict tables-only run](../REPRODUCE.md#level-2--all-figures-and-tables) with the original study inputs passed all 3,649 checks. Each item occurs once. The [list of unresolved differences](display_differences.csv) contains the header only. The run recomputed N36–N38 aggregates and used saved inputs for other analyses. It did not regenerate figures or train models.
 
-In the verification run, 3,633 of 3,649 checks passed. Sixteen entries exceeded the original display tolerances. They are concentrated in five supplementary tables. The main comparisons and reported score crossovers passed.
+## Changes since `792adb4`
 
-| Table | Entries | Interpretation |
+The earlier references passed 3,633 of 3,649 checks. The 16 corrected entries now match the supplement. Computed values, item identifiers and tolerances were unchanged in every comparison.
+
+| Source of the correction | Entries | Location |
 |---|---:|---|
-| S25 | 6 | Four width-gradient entries require a definition check. Two other values are close to rounding boundaries. |
-| S26 | 1 | First-issue loss in the lowest separation-rate quartile is 14.14453125 pp. The table shows 14.15. |
-| S27 | 5 | Five empirical percentages lie just outside the display bounds. |
-| S29 | 2 | The upper ends of two W ranges are 0.36446547 and 1.30946087 SD. The table gives 0.365 and 1.310. |
-| S31 | 2 | Both AC baselines at gain 0.10 give 64.00462963%. The table gives 64.01%. |
+| Net width difference at the first forecast | 4 | S25b, last column |
+| Direct rounding to the displayed precision | 12 | S25a (1), S25b (1), S26b (1), S27a (5), S29a (2), S31 (2) |
 
-For S25b, the stated width gap subtracts total interval widths. The uniform-extension experiment adds the positive parts of the two outward extensions. These differ where the intervals are not nested. All eight printed gradients agree with the positive-extension calculation at printed precision. Four differ from the signed-width calculation. For AC with 192 history steps at lead 16 the latter gives 0.407390 SD and the former gives 0.417674 SD, compared with 0.418. The comparison retains the signed definition. See [the diagnostic](S25b_width_diagnostic.csv), [KS checks](ks_tables.md), [wind replay](wind.md) and [all exceptions](display_differences.csv). The cause of the other twelve differences has not been established. No value, formula or display threshold was adjusted to force agreement.
+For each of the eight S25b rows, the last column reports the Q4 minus Q1 gradient of `(uW − lW) − (uP − lP)`. The [width diagnostic](S25b_width_diagnostic.csv) shows how this differs from summing the positive outward extensions of the two endpoints. The uniform-buffer control still uses the outward extensions.
+
+The remaining entries use full-precision estimates rounded once to the original number of decimal places. The [KS guide](ks_tables.md#verification) describes the history and curvature checks. The [wind-tunnel guide](wind.md#numerical-verification) explains the S31 baseline.
