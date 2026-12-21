@@ -1,0 +1,104 @@
+{
+  "stage": 36,
+  "system": "ks",
+  "h": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "amplitude": [
+    0,
+    0.5,
+    1,
+    1.5
+  ],
+  "block": 16,
+  "n": {
+    "screen": 4,
+    "dev": 64,
+    "regular": 160,
+    "warm": 160
+  },
+  "root": 1231000000,
+  "stride_role": 100000,
+  "noise": 10000,
+  "direction": 60000,
+  "synthetic": 1240000000,
+  "bootstrap_key": 1241000000,
+  "audit_key": 1242000000,
+  "reps": 10000,
+  "level": 0.05,
+  "votes": 4,
+  "practical": 1,
+  "tol": 1e-12,
+  "state_tol": 1e-10,
+  "rho": 0.4,
+  "candidates": [
+    0.015,
+    0.03,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "eligible": [
+    0.88,
+    0.92
+  ],
+  "budget": 2,
+  "rules": [
+    "R",
+    "M",
+    "V",
+    "B"
+  ],
+  "regular": [
+    "R",
+    "M",
+    "V",
+    "B",
+    "i8",
+    "i16",
+    "f8",
+    "f16",
+    "narrow",
+    "wide",
+    "pool",
+    "site",
+    "z0",
+    "z50",
+    "z75"
+  ],
+  "warm": [
+    "S0",
+    "L0",
+    "D0",
+    "BS",
+    "BL",
+    "tuned"
+  ],
+  "cases": [
+    "minusN",
+    "deltaN",
+    "deltaPsi",
+    "fullDID",
+    "VminusM_Psi",
+    "BminusV_P",
+    "minusNB",
+    "longMinusShort",
+    "minusTuned",
+    "widePsi"
+  ],
+  "positive": [
+    1,
+    7,
+    9
+  ],
+  "preview": [
+    0,
+    0,
+    0,
+    16
+  ]
+}

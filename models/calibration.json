@@ -1,0 +1,100 @@
+{
+  "stage": 30,
+  "root": 60000000,
+  "systems": {
+    "rossler": {
+      "mesh": 1,
+      "dt": 0.01,
+      "sub": 25,
+      "burn": 20000,
+      "L": 54,
+      "H": [
+        5,
+        14,
+        27,
+        54
+      ],
+      "base": 5.7,
+      "model": "patch",
+      "radius": 0.4
+    },
+    "two": {
+      "mesh": 8,
+      "dt": 0.002,
+      "sub": 25,
+      "burn": 7500,
+      "L": 16,
+      "H": [
+        1,
+        3,
+        6,
+        12
+      ],
+      "base": 10,
+      "model": "fno",
+      "radius": 2
+    },
+    "ks": {
+      "mesh": 64,
+      "dt": 0.05,
+      "sub": 5,
+      "burn": 1600,
+      "L": 16,
+      "H": [
+        1,
+        4,
+        8,
+        16
+      ],
+      "base": 1,
+      "model": "fno",
+      "radius": 0.12
+    }
+  },
+  "sets": 5,
+  "seeds": [
+    173,
+    641
+  ],
+  "eval": 160,
+  "origins": 4,
+  "stride": 8,
+  "batch": 48,
+  "lr": 0.001,
+  "noise": 0.02,
+  "arms": [
+    "B",
+    "S"
+  ],
+  "bootstrap": 10000,
+  "cal": 256,
+  "methods": [
+    "poolU",
+    "poolF",
+    "originU",
+    "originF",
+    "siteU",
+    "siteF",
+    "target",
+    "scale",
+    "noise2",
+    "noise4",
+    "narrow",
+    "wide",
+    "latent",
+    "coarse",
+    "slow",
+    "fast",
+    "rolling"
+  ],
+  "levels": [
+    0.9
+  ],
+  "fitgrid": 21,
+  "valid": 32,
+  "blocks": 12,
+  "onset": 3,
+  "window": "H",
+  "guard": 0.89,
+  "screen": 4
+}
