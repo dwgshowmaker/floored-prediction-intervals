@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: CPU tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.15"
+          enable-cache: false
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Check source files
+        run: uv run --locked python -m scripts.manifest
+      - name: Check C++ compiler
+        run: g++ --version
+      - name: Replay delayed feedback
+        run: uv run --locked python -m examples.delayed_feedback
+      - name: Simulate a KS field
+        run: uv run --locked python -m examples.ks_field
+      - name: Run tests and report skips
+        run: uv run --locked python -m pytest -q -rs
+      - name: Compare native and reference controllers
+        run: uv run --locked python -m controllers.checks --output outputs/ci-controllers

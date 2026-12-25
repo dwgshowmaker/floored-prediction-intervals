@@ -1,13 +1,13 @@
 # History-length scan on the KS field
 
-The optional `scan` package generates the N38 history-length outputs from the KS solver, frozen neural predictors and the signed-tail controller. It covers the 79 history lengths and eight additional initializations used for the phase windows. The separate statistical analysis uses the supplied scan summaries. A full run is computationally expensive.
+The optional `scan` package generates the N38 history-length outputs from the KS solver, frozen neural predictors and the signed-tail controller. It covers the 79 history lengths and eight additional initializations used for the phase windows. The separate statistical analysis uses the [original scan summaries](../DATA_AVAILABILITY.md#original-experiments). A full run is computationally expensive.
 
 ## Check one input path
 
 Run from the repository root with the CPU PyTorch extra installed. The native kernels need g++, C++17 and OpenMP. On Windows use MinGW-w64. The build uses `-O3 -fopenmp -march=native -ffp-contract=off` and writes shared libraries to `outputs/scan_build`. On a CPU with AVX-512F the smoke check compares the lane-per-site implementation with the scalar rolling forecast. Other CPUs use the scalar C++ implementation.
 
 ```sh
-python -m scan.run smoke --assets ../zenodo_assets
+uv run --locked --extra cpu python -m scan.run smoke --assets ../study_assets
 ```
 
 This generates one family with its original seed and stationary branch, uses fit 0 and the last 48 issues of the shared history, and compares the results with the corresponding slice of `simulation_data/N38/scan_0_0_0.npz`. It checks the signed-tail identities and tests that the shadow and self-updated intervals cover at least the respective nested intervals. It prints numerical differences without applying a new acceptance threshold.
@@ -16,16 +16,16 @@ In the Windows CPU smoke test, scalar and AVX-512 forecasts agreed exactly. The 
 
 ## Optional full computation
 
-The following two routes are alternatives. Use a new output directory. Each runs the full history scan. Neither was run during release preparation.
+The following two routes are alternatives. Use a new output directory. Each runs the full history scan.
 
 ```sh
-python -m scan.run full --assets ../zenodo_assets --device cuda --output outputs/history
-python -m scan.run full --assets ../zenodo_assets --device cuda --calibration ../zenodo_assets/simulation_data/N30 --output outputs/history_new_initial
+uv run --locked --extra cu130 python -m scan.run full --assets ../study_assets --device cuda --output outputs/history
+uv run --locked --extra cu130 python -m scan.run full --assets ../study_assets --device cuda --calibration ../study_assets/simulation_data/N30 --output outputs/history_new_initial
 ```
 
 The first route reads the common and eight independent initial states from `simulation_data/N38/ini.npz`. The second reconstructs the initial states using the inherited N34 source stream and the eight N38 initial fields. It reads per-fit `origin` multipliers from the selected calibration directory and writes a new `ini.npz`. For a fully recomputed chain, substitute the [new training and calibration outputs](models.md) for the assets root and calibration directory together. Any change to the newly selected networks or multipliers can affect all downstream results.
 
-The full computation uses the original 160 families in blocks of 16, five fits and three branches. A single block of neural inputs and its forecast arrays can require hundreds of MB. Allow several GB of RAM, ample scratch space and a CUDA-capable GPU for the original inference backend. The scalar fallback is considerably slower. The driver passes one length's forecasts to replay in memory. This avoids a large temporary stream of forecasts and preserves the original shared prefix and 15-issue suffix. It leaves the archived inputs untouched. Runtime for a complete run has not been measured here.
+The full computation uses the original 160 families in blocks of 16, five fits and three branches. A single block of neural inputs and its forecast arrays can require hundreds of MB. Allow several GB of RAM, ample scratch space and a CUDA-capable GPU for the original inference backend. The scalar fallback is considerably slower. The driver passes one length's forecasts to replay in memory. This avoids a large temporary stream of forecasts and preserves the original shared prefix and 15-issue suffix. It leaves the archived inputs untouched.
 
 ### Experimental design and array layout
 

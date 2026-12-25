@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# CSV fixtures and reference files have byte-level integrity checks.
+*.csv -text
+*.npz binary
+*.zip binary
+*.pdf binary

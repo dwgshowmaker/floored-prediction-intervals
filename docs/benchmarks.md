@@ -1,10 +1,10 @@
 # Reproducing the supplementary benchmarks
 
-Run both commands from the repository root. Replace the asset path with the directory containing `simulation_data` if it differs.
+Run both commands from the repository root. Set `--assets` to the [original study directory](../DATA_AVAILABILITY.md#original-experiments) containing `simulation_data`.
 
 ```sh
-uv run --locked python -m benchmarks --assets ../zenodo_assets --output outputs/benchmarks
-uv run --locked python -m benchmarks.interior --assets ../zenodo_assets --output outputs/benchmarks
+uv run --locked python -m benchmarks --assets ../study_assets --output outputs/benchmarks
+uv run --locked python -m benchmarks.interior --assets ../study_assets --output outputs/benchmarks
 ```
 
 The first command uses NumPy and pandas on stored trial summaries. The second additionally requires a C++17 compiler to reintegrate the selected Rössler and two-scale Lorenz–96 examples. Neither command requires training or GPU inference.

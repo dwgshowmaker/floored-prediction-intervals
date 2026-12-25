@@ -6,25 +6,25 @@ The measurements come from Juan L. Gamella, Jonas Peters and Peter Bühlmann, [`
 
 The [dataset authors](https://raw.githubusercontent.com/juangamella/causal-chamber/main/datasets/wt_changepoints_v1/README.md) distribute the records under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the upstream software under [MIT](https://raw.githubusercontent.com/juangamella/causal-chamber/main/datasets/wt_changepoints_v1/LICENSE_SOFTWARE.txt). The [dataset license](https://raw.githubusercontent.com/juangamella/causal-chamber/main/datasets/wt_changepoints_v1/LICENSE_DATASETS.txt) requires attribution, a license link and an indication of changes where applicable. The data come without warranties. No endorsement is implied.
 
-The analysis package contains derived pressure statistics. It excludes the source records and the authors' software. The replay reads the original CSVs locally, standardizes two pressure channels, estimates predictive intervals and aligns evaluations to load changes. These transformations leave the downloaded files intact.
+The repository contains reference values for pressure statistics. The source records and upstream software remain with the provider. The replay reads the original CSVs locally, standardizes two pressure channels, estimates predictive intervals and aligns evaluations to load changes. These transformations leave the downloaded files intact.
 
 ## Two ways to reconstruct Tables S13 and S31
 
 Run the following commands from the repository root with the locked environment. Choose a new output directory on each run.
 
-**From aggregate data**. This route uses `wind/summary.csv` and `wind/wp6_windtunnel_twosided.csv` under the aggregate directory. It needs no network connection, compiler or model weights.
+**From aggregate data** in the [original study files](../DATA_AVAILABILITY.md#original-experiments). This route uses `wind/summary.csv` and `wind/wp6_windtunnel_twosided.csv` under the aggregate directory. It needs no network connection, compiler or model weights.
 
 ```sh
-uv run --frozen python -m wind.tables --input ../zenodo_assets/aggregated_data --out outputs/wind_tables
+uv run --locked python -m wind.tables --input ../study_assets/aggregated_data --out outputs/wind_tables
 ```
 
 **From the official measurements**. The download helper uses the Python standard library. The full replay runs on CPU and builds the rolling forecast and two-tail kernels from `controllers/dynamic34.cpp` and `controllers/n36.cpp` with GNU C++17 and OpenMP. Set `CXX` to the compiler executable if needed. The scalar branch can run without a compiler.
 
 ```sh
-uv run --frozen python scripts/fetch_wind.py
-uv run --frozen python scripts/fetch_wind.py --check
-uv run --frozen python -m wind.replay --out outputs/wind
-uv run --frozen python -m wind.replay --scalar-only --out outputs/wind_scalar
+uv run --locked python scripts/fetch_wind.py
+uv run --locked python scripts/fetch_wind.py --check
+uv run --locked python -m wind.replay --out outputs/wind
+uv run --locked python -m wind.replay --scalar-only --out outputs/wind_scalar
 ```
 
 The default input directory is `data/external/wt_changepoints_v1`. Set `--root PATH` on both the downloader and the replay to change its parent. For offline installation, give the downloader `--archive PATH_TO_ZIP` with the [official ZIP](https://causalchamber.s3.eu-central-1.amazonaws.com/downloadables/wt_changepoints_v1.zip). The script checks the 739,333-byte archive before unpacking a fixed list of ten records and refuses to replace different files.
@@ -63,5 +63,3 @@ Each `load_in_seed_i.csv` contains 37 columns. The [upstream schema](https://raw
 The table checks on the saved pressure summaries matched all 49 entries in S13 and all 104 entries in S31. For both AC rules at gain 0.10, the onset hit counts at successive leads are 48/54, 68/108, 105/216 and 240/432. The equally weighted mean is 1,106/1,728, or 64.00462963%. Rounding once to two decimal places gives **64.00%**.
 
 Append `--strict` to either reconstruction command to exit with status 1 when a comparison fails. The default mode writes all tables and reports failures on screen. The scalar-only replay checks S13 and the corresponding S8 values.
-
-

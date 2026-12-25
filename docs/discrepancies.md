@@ -1,6 +1,6 @@
 # Table verification and reference corrections
 
-The [strict tables-only run](../REPRODUCE.md#level-2--all-figures-and-tables) with the original study inputs passed all 3,649 checks. Each item occurs once. The [list of unresolved differences](display_differences.csv) contains the header only. The run recomputed N36–N38 aggregates and used saved inputs for other analyses. It did not regenerate figures or train models.
+The [strict tables-only run](../REPRODUCE.md#check-the-paper-tables) with the original study inputs passed all 3,649 checks. Each item occurs once. The [list of unresolved differences](display_differences.csv) contains the header only. The run recomputed N36–N38 aggregates and used saved inputs for other analyses. It did not regenerate figures or train models.
 
 ## Changes since `792adb4`
 

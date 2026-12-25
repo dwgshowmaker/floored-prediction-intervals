@@ -1,10 +1,12 @@
 # Replay one KS family with frozen networks
 
-These CPU examples generate physical fields and noisy observations, load both trained seeds of a selected model fit, compute centre and radius forecasts, predict signed errors, update both tails and evaluate the resulting intervals. They compare a single family with its corresponding archived run. The two experiments use independent streams, so the same family index identifies different trajectories across studies.
+These CPU examples require the [original study files](../DATA_AVAILABILITY.md#original-experiments). For a standalone example, run `uv run --locked python -m examples.ks_field`.
+
+The online examples generate physical fields and noisy observations, load both trained seeds of a selected model fit, compute centre and radius forecasts, predict signed errors, update both tails and evaluate the resulting intervals. They compare a single family with its corresponding archived run. The two experiments use independent streams, so the same family index identifies different trajectories across studies.
 
 ```sh
-uv run --locked --extra cpu python -m examples.ks_online --study N36 --assets ../zenodo_assets --output outputs/online
-uv run --locked --extra cpu python -m examples.ks_online --study N37 --assets ../zenodo_assets --output outputs/online
+uv run --locked --extra cpu python -m examples.ks_online --study N36 --assets ../study_assets --output outputs/online
+uv run --locked --extra cpu python -m examples.ks_online --study N37 --assets ../study_assets --output outputs/online
 ```
 
 GCC with OpenMP is required. The optional arguments `--panel` and `--family` default to zero and accept 0–4 and 0–159. For the CUDA environment use `--extra cu130` with `--device cuda`. The model forwards use float32, and physical evolution and the feedback states use float64.

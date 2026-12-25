@@ -1,3 +1,3 @@
-# Frozen parameters
+# Model checkpoints
 
-Weights live in the companion model_weights directory. Use [the model guide](../docs/models.md) and the pairs.csv index. Each array retains the selected tensor's name, dtype and shape. No pickle deserialization is required.
+[Train new networks](../REPRODUCE.md#train-and-calibrate-new-models) to create `outputs/retraining/model_weights/`. The `pairs.csv` index maps centres to selected radii. The [model guide](../docs/models.md) describes the NPZ tensors and normalization. The original weights are outside this repository.

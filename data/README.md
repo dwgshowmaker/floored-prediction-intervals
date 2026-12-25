@@ -1,3 +1,3 @@
-# Data location
+# Local data
 
-Place the extracted zenodo_assets directory beside the software folder. Use [the availability guide](../DATA_AVAILABILITY.md) for installation and integrity checks. This directory receives the optional upstream records under external/ when running the wind downloader.
+The [CPU examples](../REPRODUCE.md#cpu-tests) generate their own inputs. The optional [wind downloader](../docs/wind.md) saves upstream measurements under `external/`. Keep original study files outside the checkout as described in [data availability](../DATA_AVAILABILITY.md).

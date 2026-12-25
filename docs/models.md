@@ -1,12 +1,12 @@
 # Frozen predictors, simulation and offline calibration
 
-Paths in these commands are relative to the repository root. Supply the extracted data root with `--assets`. Use the CPU or CUDA PyTorch extra described in the installation guide. The dynamics in `models.sampling` and `models.nova_flow` can also run independently with NumPy.
+Paths in these commands are relative to the repository root. For [new training and calibration](../REPRODUCE.md#train-and-calibrate-new-models), use the generated model directory. The verification commands below require the [original study files](../DATA_AVAILABILITY.md#original-experiments). The dynamics in `models.sampling` and `models.nova_flow` can also run independently with NumPy.
 
 ## Verify the model package
 
 ```sh
-python -m models.verify --assets ../zenodo_assets
-python -m models.verify --assets ../zenodo_assets --dynamics
+uv run --locked --extra cpu python -m models.verify --assets ../study_assets
+uv run --locked --extra cpu python -m models.verify --assets ../study_assets --dynamics
 ```
 
 The first command runs on CPU without a compiler. It loads every pair, predicts from zero-valued test inputs, checks positive radii and exact order statistics for the four reference multipliers in each calibration file. The second substitutes one real simulated history from each system's calibration stream. This small test does not measure coverage. The C++17 RK4 solvers compile under `outputs/model_build` with g++ and contraction disabled. On Linux the shared library uses `-fPIC`. On Windows use MinGW-w64. KS uses a NumPy spectral ETDRK4 solver with the original mode cutoff and 32 quadrature points.
@@ -31,7 +31,7 @@ import numpy as np
 from models.inference import Frozen, config
 from models.sampling import streams, raw, windows
 
-assets = Path("../zenodo_assets")
+assets = Path("../study_assets")
 frozen = Frozen(assets, device="cpu")
 c = config("calibration")
 g = c["systems"]["ks"]
@@ -48,23 +48,23 @@ The network input has float32 entries with axes (case, time, channel). Output `z
 
 ## Optional computation from seeds
 
-Only run these commands when the corresponding resources are available. Each output directory must be new. The initial release audit did not run full training or full calibration.
+Use a new output directory for each command. The first two commands start from seeds. The third is an alternative for readers with the original weights.
 
 ```sh
-python -m models.train --output outputs/retraining
-python -m models.calibrate --assets outputs/retraining --device cuda --output outputs/recalibrated
-python -m models.calibrate --assets ../zenodo_assets --device cuda --output outputs/frozen_calibration
+uv run --locked --extra cu130 python -m models.train --output outputs/retraining
+uv run --locked --extra cu130 python -m models.calibrate --assets outputs/retraining --device cuda --output outputs/recalibrated
+uv run --locked --extra cu130 python -m models.calibrate --assets ../study_assets --device cuda --output outputs/frozen_calibration
 ```
 
 1. Training uses [training.json](../models/training.json) and the original streams of 32 training and 32 validation families, clean targets, 0.02 observation noise and seven parameter branches. For each system, fit and seed, it trains the B model for 1,000 updates, then times R, M and an auxiliary H objective. The 64-family selection stream scores RR, RM, MR and MM by mean calibrated width across four leads using a 21-point grid. The training driver writes fresh candidate arrays, timing records, normalization, candidate widths and selected pairs under `model_weights/`. Review clock validity flags before interpreting a new run.
-2. The original hardware recorded for training was an RTX 4060 Laptop GPU with PyTorch 2.10.0+cu130 and CUDA 13.0. Training requires CUDA graphs, fused AdamW, NVRTC, the CUDA driver and g++. Each timed candidate has a 1.5 s budget, including a timing acceptance test and a possible retry. Across 90 nominal candidate runs this is at least 135 s of timed GPU work, plus simulation, centre fits, compilation, warmup and selection. GPU speed and load affect step counts, the learning-rate path, fitted weights and selection. Use the supplied weights for the paper's specific fits. The training driver and Linux CUDA library discovery remain untested.
+2. The original hardware recorded for training was an RTX 4060 Laptop GPU with PyTorch 2.10.0+cu130 and CUDA 13.0. Training requires CUDA graphs, fused AdamW, NVRTC, the CUDA driver and g++. Each timed candidate has a 1.5 s budget, including a timing acceptance test and a possible retry. Across 90 nominal candidate runs this is at least 135 s of timed GPU work, plus simulation, centre fits, compilation, warmup and selection. GPU speed and load affect step counts, the learning-rate path, fitted weights and selection. The paper reports results for the original selected weights.
 3. The two calibration commands use newly trained or frozen models respectively. [calibration.json](../models/calibration.json) describes the independent 256 families with four origins and 21 branches per parameter range. Each output `{system}_{panel}_cal.npz` contains dimensionless multipliers by lead. `origin` uses the maximum across branches after sorting sites, `pool` pools sites and branches, and `site` takes the maximum at each site before ranking. `narrow`, `wide`, `latent` and `coarse` use the corresponding altered calibration conditions. The sorted `table` has shape (4, 1024 × sites). Its zero-based reference index is `ceil(0.9 × 257 × 4 × sites) − 1`. Compare outputs to the files in `simulation_data/N30`. CPU calibration is available with `--device cpu`. Allow several GB of working memory. Numerical drift can accumulate under changes in backend, CPU, FFT library or compiler.
 
 ## Generate KS inputs for delayed feedback
 
 ```sh
-python -m models.branches --assets ../zenodo_assets --role regular --start 0 --panel 0 --output outputs/regular_0_0
-python -m models.branches --assets ../zenodo_assets --role n --start 0 --panel 0 --output outputs/paired_0_0
+uv run --locked --extra cu130 python -m models.branches --assets outputs/retraining --device cuda --role regular --start 0 --panel 0 --output outputs/regular_0_0
+uv run --locked --extra cu130 python -m models.branches --assets outputs/retraining --device cuda --role n --start 0 --panel 0 --output outputs/paired_0_0
 ```
 
 These examples write one 16-family block per call. For full coverage iterate over panels 0–4 and block starts 0, 16, …, 144. Use CUDA for the closest match to the original forward computation. N36 roles `regular` and `warm` use the short and extended prefix, respectively. Its `dev` stream has only 64 families, with starts through 48. N37 role `n` shares a 192-step prefix across the seven signed ramps in [protocol37.json](../models/protocol37.json). The physical simulation uses the original five midpoint microsteps per sample. [protocol36.json](../models/protocol36.json) records the amplitudes, sign streams and role counts.

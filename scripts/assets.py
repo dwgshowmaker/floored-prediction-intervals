@@ -2,12 +2,16 @@
 
 import argparse
 import hashlib
-import os
 from pathlib import Path, PurePosixPath
 import shutil
 import tempfile
 import urllib.request
 import zipfile
+
+if __package__:
+    from .locations import ASSET_DIRS, DATA
+else:
+    from locations import ASSET_DIRS, DATA
 
 
 def digest(path):
@@ -30,6 +34,11 @@ def clean(name):
 
 
 def verify(root):
+    if not (root / "SHA256SUMS").is_file():
+        raise FileNotFoundError(
+            f"No study manifest in {root}. Set FLOOR_DATA to the original study directory. "
+            "For an example with no external data, run python -m examples.delayed_feedback."
+        )
     expected = {}
     for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         checksum, name = line.split("  ", 1)
@@ -67,24 +76,33 @@ def install(source, checksum, root):
             archive = Path(source)
         if digest(archive) != checksum.lower():
             raise ValueError("Archive digest mismatch")
+        folder = None
         with zipfile.ZipFile(archive) as z:
             for info in z.infolist():
                 rel = clean(info.filename)
-                if rel.parts[0] != "zenodo_assets" or len(rel.parts) < 2:
+                if len(rel.parts) < 2 or rel.parts[0] not in ASSET_DIRS:
                     raise ValueError("Unexpected archive layout")
+                if folder is not None and rel.parts[0] != folder:
+                    raise ValueError("Mixed asset directories")
+                folder = rel.parts[0]
                 target = tmp / rel
                 if not target.resolve().is_relative_to(tmp.resolve()):
                     raise ValueError("Path leaves scratch directory")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 with z.open(info) as f, target.open("xb") as out:
                     shutil.copyfileobj(f, out)
-        verify(tmp / "zenodo_assets")
-        (tmp / "zenodo_assets").rename(root)
+        if folder is None:
+            raise ValueError("Empty data archive")
+        verify(tmp / folder)
+        (tmp / folder).rename(root)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2] / "zenodo_assets")
+    p.add_argument(
+        "--root", type=Path, default=DATA,
+        help="Study directory (defaults to FLOOR_DATA or a sibling directory)",
+    )
     p.add_argument("--source", help="Local ZIP or HTTPS download URL")
     p.add_argument("--sha256", help="Expected archive digest from a trusted release")
     args = p.parse_args()

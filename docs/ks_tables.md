@@ -1,10 +1,10 @@
 # Comparing the KS tables with the manuscript
 
-From the repository root, use the packaged aggregate tables and associated arrays. Both commands run on CPU. The first command also reads `simulation_data` and `figure_data` in the same asset tree. If the aggregate data have been recomputed elsewhere, use `--assets PATH` on the first command to specify that tree.
+Use the [original study files](../DATA_AVAILABILITY.md#original-experiments) and run from the repository root. Both commands run on CPU. The first command also reads `simulation_data` and `figure_data` in the same asset tree. If the aggregate data have been recomputed elsewhere, use `--assets PATH` on the first command to specify that tree.
 
 ```sh
-uv run --frozen python scripts/compare_ks.py --input ../zenodo_assets/aggregated_data --out outputs/ks --strict
-uv run --frozen python scripts/compare_history.py --input ../zenodo_assets/aggregated_data --out outputs/history --strict
+uv run --locked python scripts/compare_ks.py --input ../study_assets/aggregated_data --out outputs/ks --strict
+uv run --locked python scripts/compare_history.py --input ../study_assets/aggregated_data --out outputs/history --strict
 ```
 
 Each directory contains full-precision `table_*.csv` files, one per table or panel, and a cell-level `numerical_checks.csv`. Each script calculates numerical rows before loading the printed references in `configs/ks_reference.csv` or `configs/history_reference.csv`. Comparisons use half of the last displayed decimal unit and exact integer agreement. Relative errors are fractions of the absolute reference, left blank for zero. The output reports all differences before `--strict` returns a nonzero status for a failed comparison. Without that flag, failed comparisons are still printed and recorded.
